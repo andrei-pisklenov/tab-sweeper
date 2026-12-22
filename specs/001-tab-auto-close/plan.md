@@ -28,7 +28,8 @@ restore list, the hold and check state; `chrome.storage.session` for the session
 URL each tab shows (data-model.md).
 
 **Testing**: Playwright with its bundled Chromium in headless mode, a fresh profile per test
-(research R10); ESLint (`yarn lint`). CI runs both on Linux and macOS.
+(research R10); ESLint (`yarn lint`). CI runs both on Linux; the macOS
+tests run locally and on demand.
 
 **Target Platform**: desktop Chrome 121 or later (`minimum_chrome_version`); Chromium, Brave, Edge.
 
@@ -109,7 +110,7 @@ tests/
 playwright.config.mjs        # tests/*.spec.mjs, 4 workers, output in test-results/
 eslint.config.mjs            # lint rules (yarn lint); reads the shared top-level names of
                              #   core.js, ui-common.js, background.js and worker/*.js
-.github/                     # CI (lint, tests on Linux and macOS), Dependabot,
+.github/                     # CI (lint, tests on Linux; macOS on demand), Dependabot,
                              #   issue and pull request templates
 ```
 
