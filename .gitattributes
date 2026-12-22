@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+# The launcher and the CLI are run directly, so they must keep LF line endings on every platform.
+*.sh text eol=lf
+*.mjs text eol=lf

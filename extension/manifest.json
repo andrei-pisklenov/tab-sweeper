@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Sweeper",
+  "version": "1.3.0",
+  "description": "Closes tabs you have not opened for a number of days. Closed tabs can be restored from the toolbar popup.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxoW7m9/9S5ISI1EbLvNGggIeMXbJRuWO/cJeZAWD8CVhwnlLuOJIY2rFeY7wp8l9Sb7/eamH7A1xHL+4gBeO8ZyKnfKpdQA/Nkcp6oMjFGzXrH2/5MQje3dx9gU+RxVFdS9apVdY2k7MjoeYqutzm8wj2PXB2R/RvqGCjFnsabxSB7G75MhVEc492yMg0JL1W0FPNMs9LbQlpcJNWupW+PyJJKSWYMJemwgpJgnVtyDEpHXPHM5xTkheEnZBC25NGdOms5mp9Y3jb7AQXEXO+eBeKVFuC9rVVo02mE/aZuw4LMxfUpcYoCC2+Tk3jpAlbqWnClbbCxLK6yPmROhXRwIDAQAB",
+  "minimum_chrome_version": "121",
+  "incognito": "not_allowed",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Tab Sweeper",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "MacCtrl+Shift+S"
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # "npm" is the ecosystem name; Dependabot reads package.json and yarn.lock with it.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # New versions must be a week old before they are proposed.
+    cooldown:
+      default-days: 7
+    groups:
+      dev-dependencies:
+        patterns: ['*']
+  # Keeps the commit SHAs the CI workflow pins (with the version in a comment) up to date.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

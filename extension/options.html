@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Sweeper</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-head">
+        <img src="icons/icon48.png" alt="" width="44" height="44" />
+        <div>
+          <h1 id="pageTitle">Tab Sweeper</h1>
+          <p class="muted" id="pageIntro"></p>
+        </div>
+      </header>
+
+      <section class="card source-warning" id="sourceWarning" aria-labelledby="sourceWarningTitle" hidden>
+        <h2 id="sourceWarningTitle">Loaded from the source folder</h2>
+        <p class="muted">
+          Chrome runs this Tab Sweeper from <code>tab-sweeper/extension</code>, the folder where its code is
+          edited. This copy doesn't update itself, and reloading it can pick up unfinished changes.
+        </p>
+        <p class="muted">
+          In <code>chrome://extensions</code>, click <strong>Load unpacked</strong> and choose
+          <code>tab-sweeper/release/extension</code>. If that folder doesn't exist yet, run
+          <code>yarn release</code> first. It replaces this copy and keeps your settings and closed tabs.
+        </p>
+      </section>
+
+      <form id="form" novalidate hidden>
+        <section class="card settings-only">
+          <div class="setting">
+            <div class="setting-text">
+              <h2><label for="paused">Pause auto-closing</label></h2>
+              <p class="muted">While paused, no tab closes automatically. "Close now" in the popup still works.</p>
+            </div>
+            <span class="switch"><input type="checkbox" id="paused" /><span class="track"></span></span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="daysHeading">
+          <h2 id="daysHeading"><span class="step">1</span>Close tabs after</h2>
+          <p class="muted">A tab counts as opened when you switch to it. Time keeps counting while Chrome is closed.</p>
+          <div class="chips" role="group" aria-label="Presets">
+            <button type="button" class="chip" data-days="1">1 day</button>
+            <button type="button" class="chip" data-days="3">3 days</button>
+            <button type="button" class="chip" data-days="7">1 week</button>
+            <button type="button" class="chip" data-days="14">2 weeks</button>
+            <button type="button" class="chip" data-days="30">30 days</button>
+          </div>
+          <div class="days-row">
+            <label for="days">Or exactly</label>
+            <input class="input" id="days" type="number" min="0" step="any" inputmode="decimal" required aria-describedby="daysHint daysError" />
+            <span>days</span>
+          </div>
+          <p class="hint" id="daysHint"></p>
+          <p class="error" id="daysError" role="alert" hidden></p>
+
+          <div class="setting confirm-setting">
+            <div class="setting-text">
+              <h3><label for="confirmLarge">Ask before closing many tabs at once</label></h3>
+              <p class="muted">
+                If one check would close more than
+                <input class="input input-inline" id="confirmAbove" type="number" min="1" max="999" step="1" inputmode="numeric" aria-label="Number of tabs" aria-describedby="confirmError" />
+                tabs, for example after a vacation, they wait for your OK in the toolbar popup.
+              </p>
+            </div>
+            <span class="switch"><input type="checkbox" id="confirmLarge" /><span class="track"></span></span>
+          </div>
+          <p class="error" id="confirmError" role="alert" hidden></p>
+        </section>
+
+        <section class="card" aria-labelledby="keepHeading">
+          <h2 id="keepHeading"><span class="step">2</span>Always keep open</h2>
+          <ul class="rules">
+            <li class="rule fixed" id="rulePinned"><span class="rule-label"></span><span class="tag">Always</span></li>
+            <li class="rule fixed" id="ruleActive"><span class="rule-label"></span><span class="tag">Always</span></li>
+            <li class="rule">
+              <label class="rule-label" for="keepAudible" id="ruleAudio"></label>
+              <span class="switch"><input type="checkbox" id="keepAudible" /><span class="track"></span></span>
+            </li>
+            <li class="rule">
+              <label class="rule-label" for="keepGrouped" id="ruleGroups"></label>
+              <span class="switch"><input type="checkbox" id="keepGrouped" /><span class="track"></span></span>
+            </li>
+          </ul>
+          <label class="field-label" for="whitelist">Sites</label>
+          <textarea class="textarea" id="whitelist" placeholder="For example: atlassian.net" spellcheck="false" autocapitalize="off" aria-describedby="whitelistHint"></textarea>
+          <p class="hint" id="whitelistHint">One domain per line. Subdomains count too: <code>atlassian.net</code> also keeps <code>yourteam.atlassian.net</code>.</p>
+        </section>
+
+        <section class="card settings-only" aria-labelledby="agentHeading">
+          <div class="setting">
+            <div class="setting-text">
+              <h2 id="agentHeading"><label for="agentAccess">Let AI agents manage tabs</label></h2>
+              <p class="muted">
+                Claude Code, Codex and other coding agents can list your tabs and close the ones you agree on, with
+                <code>node agent/tabs.mjs</code> in the tab-sweeper folder. They see tab titles and addresses
+                (without the part after <code>?</code> or <code>#</code>, and without user names and passwords).
+                Pinned, active and kept tabs stay open, and closed tabs go to
+                the restore list.
+              </p>
+              <p class="agent-status" id="agentStatus" role="status"></p>
+            </div>
+            <span class="switch"><input type="checkbox" id="agentAccess" /><span class="track"></span></span>
+          </div>
+        </section>
+
+        <section class="card settings-only" aria-labelledby="shortcutHeading">
+          <div class="setting">
+            <div class="setting-text">
+              <h2 id="shortcutHeading">Keyboard shortcut</h2>
+              <p class="muted" id="shortcutText"></p>
+            </div>
+            <button type="button" class="btn btn-sm" id="editShortcut">Change</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="previewTitle">
+          <div class="preview-head">
+            <h2><span class="step">3</span><span id="previewTitle">Review</span></h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="toggleAll" hidden></button>
+          </div>
+          <p class="muted" id="previewIntro"></p>
+          <ul class="list preview-list" id="previewList"></ul>
+        </section>
+
+        <p class="muted small version settings-only" id="versionText"></p>
+      </form>
+
+      <section class="card done" id="done" hidden>
+        <span class="done-icon"></span>
+        <h2>Tab Sweeper is on</h2>
+        <p id="doneText"></p>
+        <div class="done-actions">
+          <button type="button" class="btn" id="undoSetup" hidden></button>
+          <button type="button" class="btn btn-primary" id="finish">Done</button>
+        </div>
+        <div class="tip">
+          <strong>Tip:</strong> pin Tab Sweeper to the toolbar so the restore list is one click away. Click the
+          puzzle-piece icon next to the address bar, then the pin next to Tab Sweeper.
+        </div>
+      </section>
+    </div>
+
+    <footer class="bar" id="bar" hidden>
+      <div class="bar-inner">
+        <p class="bar-status" id="barStatus" role="status"></p>
+        <button class="btn btn-primary btn-lg" id="primary" type="button">Save changes</button>
+      </div>
+    </footer>
+
+    <script src="core.js"></script>
+    <script src="ui-common.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

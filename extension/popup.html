@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Sweeper</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="icons/icon32.png" alt="" width="20" height="20" />
+      <h1>Tab Sweeper</h1>
+      <span class="pill" id="statusPill" hidden></span>
+      <button class="icon-btn" id="openSettings" type="button" title="Settings" aria-label="Settings"></button>
+    </header>
+
+    <section class="card setup-card" id="setupCard" hidden>
+      <p><strong>Finish the setup to start.</strong></p>
+      <p class="muted">Choose after how many days unused tabs close, and review what would close before anything happens.</p>
+      <button class="btn btn-primary btn-block" id="openSetup" type="button">Open setup</button>
+    </section>
+
+    <div id="main" hidden>
+      <section class="card status" id="statusCard">
+        <div class="status-line">
+          <p id="ruleText"></p>
+          <button class="btn btn-sm" id="pauseBtn" type="button"></button>
+        </div>
+        <p class="status-sub" id="nextText"></p>
+      </section>
+
+      <nav class="seg" role="tablist" aria-label="Lists">
+        <button role="tab" type="button" id="tab-due" aria-controls="view-due" aria-selected="true">
+          Due now <span class="count" id="dueCount">0</span>
+        </button>
+        <button role="tab" type="button" id="tab-closed" aria-controls="view-closed" aria-selected="false" tabindex="-1">
+          Closed <span class="count" id="closedCount">0</span>
+        </button>
+        <button role="tab" type="button" id="tab-all" aria-controls="view-all" aria-selected="false" tabindex="-1">
+          All tabs <span class="count" id="allCount">0</span>
+        </button>
+      </nav>
+
+      <section class="view" id="view-due" role="tabpanel" aria-labelledby="tab-due">
+        <div class="notice" id="heldNotice" role="status" hidden></div>
+        <div class="scroll"><ul class="list" id="dueList"></ul></div>
+        <footer class="actions actions-row">
+          <button class="btn" id="keepAll" type="button" hidden>Keep all</button>
+          <button class="btn btn-primary" id="closeNow" type="button">Close now</button>
+        </footer>
+      </section>
+
+      <section class="view" id="view-closed" role="tabpanel" aria-labelledby="tab-closed" hidden>
+        <div class="search" id="searchBox">
+          <input class="input" id="search" type="search" placeholder="Search closed tabs" aria-label="Search closed tabs" autocomplete="off" />
+        </div>
+        <div class="scroll"><div id="closedList"></div></div>
+        <footer class="actions actions-split">
+          <span class="muted small" id="closedHint">Keeps the last 200 closed tabs, and all of one larger close.</span>
+          <button class="btn btn-danger-ghost btn-sm" id="clearList" type="button">Clear list</button>
+        </footer>
+      </section>
+
+      <section class="view" id="view-all" role="tabpanel" aria-labelledby="tab-all" hidden>
+        <div class="scroll"><div id="allList"></div></div>
+        <footer class="actions">
+          <span class="muted small">Click a tab to switch to it. That restarts its countdown.</span>
+        </footer>
+      </section>
+    </div>
+
+    <script src="core.js"></script>
+    <script src="ui-common.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

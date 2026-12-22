@@ -1,0 +1,20 @@
+node_modules/
+test-results/
+playwright-report/
+release/
+agent/launcher.sh
+.eslintcache
+*.log
+.env*
+.DS_Store
+# Local Claude Code state (per-user settings, worktrees)
+.claude/settings.local.json
+.claude/worktrees/
+# Yarn: only .yarnrc.yml is committed (node_modules linker, no Plug'n'Play, no zero-installs)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*

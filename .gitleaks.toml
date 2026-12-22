@@ -1,0 +1,10 @@
+# Secret scanning with gitleaks (https://github.com/gitleaks/gitleaks): gitleaks dir . or gitleaks git .
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The manifest key is the extension's public key, which fixes the extension ID. It is not a secret."
+paths = ['''^extension/manifest\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"key": "MIIBIjAN''']
+condition = "AND"

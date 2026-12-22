@@ -1,0 +1,64 @@
+name: Bug report
+description: Something does not work as described in the README.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please leave out tab titles, URLs or anything else private.
+        Security problems go to a private report instead (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Set "Close tabs after" to 0.01 days
+        2. Open a tab in the background
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tab Sweeper version
+      description: Shown at the bottom of the settings page, for example 1.3.0.2.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: From chrome://version, for example "Google Chrome 158.0.8127.37".
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS, Linux, Windows, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Closing tabs or timing
+        - Popup or settings page
+        - Restore list
+        - Agent bridge (agent/tabs.mjs, yarn agent:install)
+        - Release or self-update
+        - Other
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or output
+      description: Errors from the service worker console (chrome://extensions, Tab Sweeper, "service worker"), or CLI output.
+      render: text
