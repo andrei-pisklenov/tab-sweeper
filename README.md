@@ -3,28 +3,57 @@
 [![CI](https://github.com/andrei-pisklenov/tab-sweeper/actions/workflows/ci.yml/badge.svg)](https://github.com/andrei-pisklenov/tab-sweeper/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A Chrome extension (Manifest V3) that closes tabs you have not opened for a number of days.
-Every closed tab goes to a restore list first, so you can open its address again. Unsaved form text
-and the tab's back and forward history are not kept. Optionally, AI coding agents such as Claude Code
-or Codex can use it to tidy up your tabs with you.
+A Chrome extension that closes tabs you have not opened for a number of days. Every closed tab goes
+to a restore list first, so you can open its address again. (Unsaved form text and the tab's back and
+forward history are not kept.)
 
-- Permissions: `tabs`, `storage`, `alarms`, and `nativeMessaging` for the optional bridge to AI
-  agents (it does nothing until you set the bridge up). No host permissions, no remote code, no
-  libraries, no build step.
-- No server, no tracking. Settings live in `chrome.storage.sync`, so with Chrome Sync on they (your
-  kept sites included) follow your Google account to your other devices. Everything else stays in
-  `chrome.storage.local` on this computer. Tab Sweeper never runs in incognito windows, so it
-  neither sees nor stores incognito tabs.
-- Requirements: Google Chrome 121 or later (or Chromium, Brave, Edge), Node.js 20.19 or later and
-  Yarn 4 to build the release copy, and macOS or Linux for the agent bridge. Yarn comes through
-  Corepack: run `corepack enable` once. Node.js 26 and later don't include Corepack; install it
-  there with `npm install --global corepack`.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/popup-due-dark.png">
+    <img src="docs/media/popup-due-light.png" alt="The popup, Due now: five tabs not opened for 7 days or more, each with a Keep button, and a button that closes all five now." width="32%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/popup-closed-dark.png">
+    <img src="docs/media/popup-closed-light.png" alt="The popup, Closed: a search field, one tab closed by an agent, and three tabs one automatic check closed, with Restore and Restore all buttons." width="32%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/popup-all-dark.png">
+    <img src="docs/media/popup-all-light.png" alt="The popup, All tabs: tabs that close later with the time left, and tabs that are always kept with the reason, such as Active tab and Pinned." width="32%">
+  </picture>
+</p>
+
+- **You set the rule.** Tabs close after 7 days, or any number you choose. Nothing closes before you
+  have reviewed the first list.
+- **Important tabs stay.** Pinned tabs and the active tab of each window never close. Tabs playing
+  audio, tabs in groups and the sites you list stay too.
+- **It asks before a big cleanup.** When more than 10 tabs are due at once, for example after a
+  vacation, they wait for your OK.
+- **Closed tabs are easy to bring back.** Search the restore list, reopen one tab, or everything one
+  check closed.
+- **AI agents can help, if you want.** Claude Code, Codex and others can suggest what to close and
+  tidy up with you, through an optional [bridge](#use-with-claude-code-or-codex).
+
+**Privacy:** no server, no tracking, no access to page content. Settings live in `chrome.storage.sync`,
+so with Chrome Sync on they (your kept sites included) follow your Google account to your other
+devices. Everything else stays in `chrome.storage.local` on this computer. Tab Sweeper never runs in
+incognito windows, so it neither sees nor stores incognito tabs.
+
+**Permissions:** `tabs`, `storage`, `alarms`, and `nativeMessaging` for the optional bridge to AI
+agents (it does nothing until you set the bridge up). No host permissions, no remote code, no
+libraries, no build step.
 
 ## Install
 
-Chrome loads the extension from a folder on disk ("Load unpacked"). Load the `release/extension`
-copy, not `extension/` itself: then work on the code never touches the extension you use every day
-until you release it.
+You need:
+
+- Google Chrome 121 or later, or Chromium, Brave or Edge.
+- Node.js 20.19 or later and Yarn 4, to build the release copy. Yarn comes through Corepack, which
+  Node.js 26 and later don't include; install it there with `npm install --global corepack`.
+- macOS or Linux for the agent bridge.
+
+Tab Sweeper is not in the Chrome Web Store. Chrome loads it from a folder on disk ("Load unpacked").
+Load the `release/extension` copy, not `extension/` itself: then work on the code never touches the
+extension you use every day until you release it.
 
 1. Get the code and its development tools (the tests need Playwright's Chromium). On Linux, the last
    command may need `--with-deps` to install system libraries too.
@@ -51,15 +80,20 @@ until you release it.
 6. Optional: pin the icon. Click the puzzle-piece icon next to the address bar, then the pin next to
    Tab Sweeper.
 
-**Updating:** after changes in `extension/`, run `yarn release` again. Nothing to click: Tab Sweeper
-picks up the new release by itself, usually within a minute. It waits while its popup or settings
-page is open. Settings and the restore list stay. The settings page shows the version that runs.
-To release without running the linter and the tests: `node scripts/release.mjs`.
+**Updating:** get the latest version with `git pull` and `yarn install`, then run `yarn release`
+again (also after your own changes in `extension/`). If the tests ask for a new Chromium, run
+`yarn playwright install chromium` first. Nothing to click in Chrome: Tab Sweeper picks up the new release
+by itself, usually within a minute. It waits while its popup or settings page is open. Settings and
+the restore list stay. The settings page shows the version that runs. To release without running the
+linter and the tests: `node scripts/release.mjs`.
 
 **Moving the project:** Tab Sweeper has the same ID (`cbkiiddmghjkeknlaefiealdogfhkcbh`) whatever
 folder it is loaded from, so moving the project or loading it from another folder keeps your
 settings and restore list. Don't load `extension/` and `release/extension` at the same time; they
 are the same extension.
+
+**Removing it:** if you set up the agent bridge, run `yarn agent:uninstall` first. Then click **Remove**
+on Tab Sweeper's card in `chrome://extensions`. That deletes the restore list too.
 
 **Loaded `extension/` by mistake?** Then the setup and settings pages show a warning, and Tab Sweeper
 does not pick up releases. Click **Load unpacked** and choose `release/extension`. That replaces the
@@ -77,8 +111,8 @@ Change the shortcut at `chrome://extensions/shortcuts`.
   countdown), or **Keep** to give it another full period. **Close N tabs now** runs the check right
   away; the toast that follows has **Undo**.
 - **Closed**: the last 200 closed tabs (all of them after one larger close), grouped by day, with
-  search. Tabs closed by the same check stay together, with **Restore all** for the whole check. **Restore** reopens a single tab in the
-  background. **Clear list** empties it (with **Undo**).
+  search. Tabs closed by the same check stay together, with **Restore all** for the whole check.
+  **Restore** reopens a single tab in the background. **Clear list** empties it (with **Undo**).
 - **All tabs**: every open tab with the time left until it closes, or the reason it is always kept
   (pinned, active tab, playing audio, in a group, kept site).
 - **Badge** on the icon: blue, the number of tabs closed automatically since you last opened the popup;
@@ -94,13 +128,20 @@ open until you decide, even if fewer than 10 are left.
 
 Click the gear icon in the popup (or **Details → Extension options** in `chrome://extensions`):
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/settings-dark.png">
+    <img src="docs/media/settings-light.png" alt="The settings page: pause switch, presets from 1 day to 30 days, the switch that asks before closing many tabs at once, and what always stays open, with a list of sites." width="640">
+  </picture>
+</p>
+
 | Setting | Default | Notes |
 | --- | --- | --- |
 | Close tabs after | 7 days | Presets or any number of days. Decimals work, e.g. `0.01` (≈ 14 min) for testing. |
 | Tabs playing audio | kept | |
 | Tabs in tab groups | kept | |
 | Ask before closing many tabs at once | on, more than 10 | Automatic checks that would close more tabs than this wait for your OK. **Close now** never asks. |
-| Sites | none | One domain per line. Subdomains count too: `atlassian.net` also keeps `yourteam.atlassian.net`. You can paste full URLs; they are reduced to the domain. |
+| Sites | none | One domain per line. Subdomains count too: `atlassian.net` also keeps `yourteam.atlassian.net`. You can paste full URLs; they are reduced to the domain. Chrome limits the saved settings to 8 KB, enough for a few hundred domains; a longer list is not saved. |
 | Pause auto-closing | off | While paused, nothing closes automatically. **Close now** in the popup still works. |
 | Let AI agents manage tabs | on | Lets Claude Code, Codex and other agents use the bridge (see below). Shows whether the bridge is connected. Off disconnects it. |
 
@@ -122,12 +163,14 @@ tab back. [AGENTS.md](AGENTS.md) tells the agent how (Codex reads it, and Claude
 yarn agent:install
 ```
 
-This registers the bridge with Chrome: a file `tab_sweeper.bridge.json` in
-`~/Library/Application Support/Google/Chrome/NativeMessagingHosts/` (Linux:
+This registers the bridge with Chrome: a file `tab_sweeper.bridge.json` in `~/Library/Application
+Support/Google/Chrome/NativeMessagingHosts/` (Linux:
 `~/.config/google-chrome/NativeMessagingHosts/`) and the launcher `agent/launcher.sh`. For Chromium,
-Brave or Edge add `-- --browser chromium` (or `brave`, `edge`). Then open Tab Sweeper's settings: the
-**Let AI agents manage tabs** card says **Connected**. If you remove or upgrade the version of node that
-ran the install, run it again. To remove the bridge: `yarn agent:uninstall`.
+Brave or Edge add `-- --browser chromium` (or `brave`, `edge`). Then open Tab Sweeper's settings:
+the **Let AI agents manage tabs** card says **Connected**. If you remove or upgrade the version of
+node that ran the install, run it again. The bridge works with one Chrome profile at a time; a
+second profile with Tab Sweeper shows an error on that card. To remove the bridge: `yarn
+agent:uninstall`.
 
 **Try it yourself:**
 

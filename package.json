@@ -29,6 +29,7 @@
     "test": "playwright test",
     "release": "yarn lint && yarn test && node scripts/release.mjs",
     "icons": "node scripts/generate-icons.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "agent:install": "node scripts/agent-install.mjs",
     "agent:uninstall": "node scripts/agent-install.mjs --uninstall"
   },

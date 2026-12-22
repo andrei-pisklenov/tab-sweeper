@@ -78,6 +78,9 @@ yarn test
 The tests run Playwright's bundled Chromium headless, with a fresh profile per test, so no window
 opens and nothing touches your own Chrome profile.
 
+If your change shows in the popup or on the settings page, run `yarn screenshots` to retake the
+README's pictures (`docs/media/`). It uses the same headless Chromium, with made-up tabs.
+
 To try your change in your own Chrome, run `yarn release` (lint, tests, then a copy to
 `release/extension/`). A loaded release copy picks it up within about a minute.
 

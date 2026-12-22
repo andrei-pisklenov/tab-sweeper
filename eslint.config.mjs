@@ -55,8 +55,8 @@ export default [
   },
   {
     // Functions passed to page.evaluate run in a page, and those passed to ext.eval in the service
-    // worker, where the extension's own functions are globals.
-    files: ['tests/**/*.mjs'],
+    // worker, where the extension's own functions are globals. The screenshot script works the same way.
+    files: ['tests/**/*.mjs', 'scripts/screenshots.mjs'],
     languageOptions: {
       globals: { ...globals.node, ...globals.browser, ...globals.webextensions, ...core, ...worker },
     },
