@@ -34,7 +34,7 @@ task is done.
 - [X] T002 [P] Draw the 16/32/48/128 px icons without dependencies in scripts/generate-icons.mjs, output in extension/icons/
 - [X] T003 [P] Configure Playwright (tests/*.spec.mjs, 4 workers, output in test-results/) in playwright.config.mjs
 - [X] T004 [P] Configure ESLint with the shared top-level names of the plain scripts in eslint.config.mjs
-- [X] T005 [P] Run lint and tests on Linux and macOS in .github/workflows/ci.yml
+- [X] T005 [P] Run lint and tests on Linux, and the tests on macOS on demand, in .github/workflows/ci.yml
 - [X] T006 [P] Build the test fixtures: a local server for every host name, Chromium with `--load-extension` and `--host-resolver-rules`, and the `Ext` helper (`setOffset`, `skipSetup`, `createTab`, `runCheck`) in tests/fixtures.mjs
 
 ---

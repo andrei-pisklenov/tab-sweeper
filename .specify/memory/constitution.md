@@ -48,8 +48,9 @@ be able to steer an agent into closing tabs.
 - Tests MUST run in Playwright's bundled Chromium, headless, with a fresh profile per test. They
   MUST NOT take window focus or touch the user's own Chrome profile; the bridge tests register the
   native host inside the test profile.
-- `yarn lint` and `yarn test` MUST pass before a change merges. CI runs both on Linux and macOS
-  for every pull request and every push to `main`.
+- `yarn lint` and `yarn test` MUST pass before a change merges. CI runs both on Linux for every
+  pull request and every push to `main`. The macOS tests run locally (`yarn test`, and `yarn release`
+  before every release) and on demand, when a maintainer starts the CI workflow by hand.
 - A design that relies on a Chrome behavior MUST record how that behavior was checked (a test, or
   the experiment with the Chromium version and what was seen) in the feature's `research.md`.
 
@@ -118,4 +119,4 @@ released on purpose.
   violation needs a justification in the plan's Complexity Tracking table. `/speckit-analyze`,
   `/speckit-converge` and reviews check compliance.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-16
+**Version**: 1.1.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-22

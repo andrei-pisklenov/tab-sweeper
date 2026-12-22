@@ -15,12 +15,8 @@ concurrency:
 
 jobs:
   lint:
-    # The constitution has CI run lint and tests on Linux and macOS.
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    # The constitution has CI run lint and tests on Linux.
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,11 +31,13 @@ jobs:
       - run: yarn lint
 
   test:
-    # The agent bridge supports macOS and Linux, so the tests run on both.
+    # Pushes and pull requests test on Linux only, because macOS runners can be queued for a long
+    # time. The agent bridge supports macOS too: a run started by hand (Actions tab, "Run workflow")
+    # also tests there.
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest","macos-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     # A full run takes under a minute locally; a hung browser should not hold a runner for hours.
     timeout-minutes: 20

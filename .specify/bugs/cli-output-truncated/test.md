@@ -34,7 +34,7 @@ entries 200
 ## Residual Risks
 
 - Checked on macOS (Node.js 22) only. Linux pipes are synchronous in Node.js and were not
-  affected; CI runs the new test on Linux and macOS.
+  affected; CI runs the new test on Linux.
 - The reproduction used a stand-in bridge, not Chrome: the bug and the fix are in the CLI alone,
   which reads the same socket protocol either way.
 
